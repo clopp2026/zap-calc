@@ -229,7 +229,7 @@
             if (r.sup) d.push(L.elPart.replace('{k}', r.sup.toLocaleString()).replace('{r}', r.t.sup.toFixed(1)) + ' (' + L.elSuper + ')');
             setText('el-r-detail', d.join(' + '));
             const w = $('el-r-next');
-            if (r.tier < 2) { const left = r.lim[r.tier] - kwh, nb = elecBill(r.lim[r.tier] + 1, month, volt).bill - elecBill(r.lim[r.tier], month, volt).bill; w.textContent = L.elNext.replace('{n}', left.toLocaleString()).replace('{t}', r.tier + 2).replace('{w}', won(nb)); w.className = left <= 30 ? 'warn' : 'note'; }
+            if (r.tier < 2) { const left = r.lim[r.tier] - kwh + 1, nb = elecBill(r.lim[r.tier] + 1, month, volt).bill - elecBill(r.lim[r.tier], month, volt).bill; w.textContent = L.elNext.replace('{n}', left.toLocaleString()).replace('{t}', r.tier + 2).replace('{w}', won(nb)); w.className = left <= 30 ? 'warn' : 'note'; }
             else { w.textContent = r.sup ? L.elSuperOn : L.elTop; w.className = 'warn'; }
         }
         render();
