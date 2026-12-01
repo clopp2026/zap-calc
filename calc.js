@@ -148,7 +148,96 @@
         run1(); run2();
     }
 
+
+    /* ---------- 물타기 평단가 ---------- */
+    function decInput(el) {
+        el.addEventListener('input', () => {
+            let v = el.value.replace(/[^\d.]/g, ''); const i = v.indexOf('.');
+            if (i >= 0) v = v.slice(0, i + 1) + v.slice(i + 1).replace(/\./g, '');
+            const [a, b] = v.split('.');
+            el.value = (a ? (+a).toLocaleString('en-US') : (b !== undefined ? '0' : '')) + (b !== undefined ? '.' + b.slice(0, 8) : '');
+        });
+    }
+    const dnum = el => parseFloat(String(el && el.value || '').replace(/,/g, '')) || 0;
+    function nf(n) { const a = Math.abs(n); const d = a >= 100 ? 2 : a >= 1 ? 4 : 8; return (+n.toFixed(d)).toLocaleString('en-US', { maximumFractionDigits: d }); }
+    const pct = x => (x >= 0 ? '+' : '') + (x * 100).toFixed(2) + '%';
+    function avgTool() {
+        const rows = $('av-rows');
+        function addRow(p, q) {
+            const r = document.createElement('div'); r.className = 'av-row';
+            r.innerHTML = '<label class="f">' + L.addPrice + '<span class="money"><input type="text" inputmode="decimal" class="p" autocomplete="off"></span></label><label class="f">' + L.addQty + '<span class="money"><input type="text" inputmode="decimal" class="q" autocomplete="off"></span></label><button type="button" class="av-del" aria-label="' + L.rm + '"><i class="fa-solid fa-xmark"></i></button>';
+            r.querySelectorAll('input').forEach(i => { decInput(i); i.addEventListener('input', render); });
+            if (p) r.querySelector('.p').value = p; if (q) r.querySelector('.q').value = q;
+            r.querySelector('.av-del').onclick = () => { r.remove(); render(); };
+            rows.appendChild(r);
+        }
+        ['av-price', 'av-qty', 'av-cur', 'av-goal', 'av-tavg'].forEach(id => { decInput($(id)); $(id).addEventListener('input', render); });
+        $('av-add').addEventListener('click', () => { if (rows.children.length < 8) { addRow($('av-cur').value, ''); render(); } });
+        function render() {
+            const p0 = dnum($('av-price')), q0 = dnum($('av-qty')), cur = dnum($('av-cur'));
+            let cost = p0 * q0, qty = q0, add = 0, addQ = 0;
+            rows.querySelectorAll('.av-row').forEach(r => { const p = dnum(r.querySelector('.p')), q = dnum(r.querySelector('.q')); if (p > 0 && q > 0) { cost += p * q; qty += q; add += p * q; addQ += q; } });
+            const avg = qty ? cost / qty : 0;
+            $('av-out').classList.toggle('empty', !avg);
+            setText('av-r-avg', avg ? nf(avg) : '0');
+            setText('av-r-change', p0 && addQ ? L.avgChange.replace('{a}', nf(p0)).replace('{b}', nf(avg)).replace('{p}', pct(avg / p0 - 1)) : '');
+            setText('av-r-qty', nf(qty)); setText('av-r-cost', nf(cost)); setText('av-r-add', addQ ? nf(add) + ' (' + nf(addQ) + L.qtyUnit + ')' : '-');
+            if (cur && avg) {
+                const val = cur * qty, pl = val - cost;
+                setText('av-r-val', nf(val)); setText('av-r-pl', (pl >= 0 ? '+' : '') + nf(pl) + ' (' + pct(cur / avg - 1) + ')');
+                $('av-r-pl').className = pl >= 0 ? 'good' : 'bad';
+                setText('av-r-be', cur >= avg ? L.beDone : pct(avg / cur - 1));
+                setText('av-r-be0', p0 && addQ && cur < p0 ? L.beBefore.replace('{p}', pct(p0 / cur - 1)) : '');
+            } else { ['av-r-val', 'av-r-pl', 'av-r-be'].forEach(id => setText(id, '-')); setText('av-r-be0', ''); }
+            const g = dnum($('av-goal'));
+            setText('av-r-goalp', avg && g ? nf(avg * (1 + g / 100)) : '-');
+            // 목표 평단 맞추기 (현재가로 추가 매수)
+            const t = dnum($('av-tavg')), out = $('av-t-out');
+            if (!t || !cur || !qty) { out.innerHTML = '<span class="dim">' + L.tHint + '</span>'; }
+            else if (!(t > cur && t < avg)) { out.innerHTML = '<span class="bad">' + L.tBad.replace('{c}', nf(cur)).replace('{a}', nf(avg)) + '</span>'; }
+            else { const n = qty * (avg - t) / (t - cur); out.innerHTML = L.tRes.replace('{c}', nf(cur)).replace('{n}', '<b>' + nf(n) + '</b>').replace('{m}', '<b>' + nf(n * cur) + '</b>').replace('{t}', nf(t)); }
+        }
+        addRow('', '');
+        render();
+    }
+
+    /* ---------- 전기요금 (주택용 누진제, 한전 요금표) ---------- */
+    const ELEC = { low: { base: [910, 1600, 7300], rate: [120.0, 214.6, 307.3], sup: 736.2 }, high: { base: [730, 1260, 6060], rate: [105.0, 174.0, 242.3], sup: 601.3 }, climate: 9, fuel: 5, fund: 0.027 };
+    const fl = x => Math.floor(Math.round(x * 100) / 100);
+    function elecBill(kwh, month, volt) {
+        const t = ELEC[volt], summer = month === 7 || month === 8, winter = month === 12 || month <= 2;
+        const lim = summer ? [300, 450] : [200, 400], tier = kwh <= lim[0] ? 0 : kwh <= lim[1] ? 1 : 2;
+        const parts = [Math.min(kwh, lim[0]), Math.max(0, Math.min(kwh, lim[1]) - lim[0]), Math.max(0, kwh - lim[1])];
+        let sup = 0; if ((summer || winter) && kwh > 1000) { sup = kwh - 1000; parts[2] -= sup; }
+        const energy = fl(parts[0] * t.rate[0] + parts[1] * t.rate[1] + parts[2] * t.rate[2] + sup * t.sup);
+        const base = t.base[tier], climate = fl(kwh * ELEC.climate), fuel = fl(kwh * ELEC.fuel);
+        const sub = base + energy + climate + fuel, vat = Math.round(sub * 0.1), fund = Math.floor(sub * ELEC.fund / 10) * 10;
+        return { tier, lim, parts, sup, base, energy, climate, fuel, sub, vat, fund, bill: Math.floor((sub + vat + fund) / 10) * 10, summer, winter, t };
+    }
+    function elecTool() {
+        const k = $('el-kwh'); const m = $('el-month'); m.value = String(new Date().getMonth() + 1);
+        document.querySelectorAll('#elec [data-kwh]').forEach(b => b.addEventListener('click', () => { k.value = b.dataset.kwh; render(); }));
+        [k, m].forEach(x => x.addEventListener('input', render)); document.querySelectorAll('input[name=el-volt]').forEach(x => x.addEventListener('change', render));
+        function render() {
+            const kwh = Math.max(0, Math.min(100000, Math.round(+k.value || 0))), month = +m.value, volt = document.querySelector('input[name=el-volt]:checked').value;
+            const r = elecBill(kwh, month, volt);
+            setText('el-r-bill', won(r.bill)); setText('el-r-bill2', won(r.bill));
+            ['base', 'energy', 'climate', 'fuel', 'sub', 'vat', 'fund'].forEach(x => setText('el-r-' + x, won(r[x])));
+            setText('el-r-tier', L.elTier.replace('{t}', r.tier + 1).replace('{s}', r.summer ? L.elSummer : L.elOther));
+            const rt = r.t.rate, d = [];
+            r.parts.forEach((p, i) => { if (p > 0) d.push(L.elPart.replace('{k}', p.toLocaleString()).replace('{r}', rt[i].toFixed(1))); });
+            if (r.sup) d.push(L.elPart.replace('{k}', r.sup.toLocaleString()).replace('{r}', r.t.sup.toFixed(1)) + ' (' + L.elSuper + ')');
+            setText('el-r-detail', d.join(' + '));
+            const w = $('el-r-next');
+            if (r.tier < 2) { const left = r.lim[r.tier] - kwh, nb = elecBill(r.lim[r.tier] + 1, month, volt).bill - elecBill(r.lim[r.tier], month, volt).bill; w.textContent = L.elNext.replace('{n}', left.toLocaleString()).replace('{t}', r.tier + 2).replace('{w}', won(nb)); w.className = left <= 30 ? 'warn' : 'note'; }
+            else { w.textContent = r.sup ? L.elSuperOn : L.elTop; w.className = 'warn'; }
+        }
+        render();
+    }
+
     if (tool === 'salary') salaryTool();
+    if (tool === 'avg') avgTool();
+    if (tool === 'elec') elecTool();
     if (tool === 'severance') severanceTool();
     if (tool === 'age') ageTool();
     if (tool === 'dday') ddayTool();

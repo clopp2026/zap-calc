@@ -159,6 +159,19 @@
         @keyframes pop { 0% { background:color-mix(in srgb, var(--em) 25%, var(--well)); } 100% { background:var(--well); } }
         .logo-tag { display:none; margin-left:2px; padding:3px 10px; border-radius:999px; font:500 11.5px 'JetBrains Mono',monospace; letter-spacing:0; color:var(--em); background:color-mix(in srgb, var(--em) 10%, transparent); border:1px solid color-mix(in srgb, var(--em) 25%, transparent); }
         @media (min-width:760px) { .logo-tag { display:inline-block; } }
+        .tools.t4 { grid-template-columns:repeat(4,minmax(0,1fr)); }
+        @media (max-width:640px) { .tools.t4 .tl { font-size:12px; padding:9px 1px; } }
+        .exlist { max-height:640px; }
+        .ex-item { align-items:start; }
+        .ex-main { min-width:0; }
+        .ex-info { display:grid; gap:5px; margin-top:8px; }
+        .ex-row { display:flex; gap:8px; align-items:baseline; font-size:13px; color:var(--muted); line-height:1.5; }
+        .ex-row i { width:14px; text-align:center; flex:0 0 auto; color:var(--dim); }
+        .ex-row span { min-width:0; overflow-wrap:anywhere; } .ex-row b { color:var(--head); font-weight:600; margin-right:4px; }
+        .ex-row.bad, .ex-row.bad b, .ex-row.bad i { color:var(--warn); } .ex-row.good, .ex-row.good i { color:var(--em); }
+        .ex-row a { color:var(--em); text-decoration:underline; margin-left:4px; white-space:nowrap; }
+        .ex-st { font-size:12.5px; margin-top:2px; } .ex-st .good { color:var(--em); font-weight:600; }
+        .bar .bad { color:var(--warn); } .bar .good { color:var(--em); }
         .tools.t4 { grid-template-columns:repeat(4,1fr); }
         .calcgrid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:22px; align-items:start; }
         .form { display:grid; gap:14px; }
@@ -216,12 +229,24 @@
         input[type=date] { -webkit-appearance:none; appearance:none; display:block; width:100%; text-align:left; }
         input[type=date]::-webkit-date-and-time-value { text-align:left; }
         html.dark input[type=date] { color-scheme:dark; } html.light input[type=date] { color-scheme:light; }
+        .tools.t6 { grid-template-columns:repeat(6,minmax(0,1fr)); }
+        @media (max-width:760px) { .tools.t6 { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+        .av-rows { display:grid; gap:8px; }
+        .av-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) 36px; gap:10px; align-items:end; }
+        .av-row > * { min-width:0; }
+        .av-del { height:44px; border-radius:12px; border:1px solid var(--border); background:var(--well); color:var(--dim); cursor:pointer; }
+        .av-del:hover { color:var(--warn); }
+        .money input { padding-right:14px; } .money em ~ input, .money input:has(+ em) { padding-right:50px; }
+        .linkbtn { background:none; border:0; color:var(--em); font-weight:700; font-size:13.5px; cursor:pointer; padding:0; justify-self:start; }
+        .av-t { margin:0; font-size:14px; color:var(--muted); line-height:1.6; align-self:center; } .av-t b { color:var(--em); font-family:'JetBrains Mono',monospace; }
+        .kv dd.good { color:var(--em); } .kv dd.bad { color:var(--warn); }
+        .bad { color:var(--warn); }
     </style>
 </head>
 <body data-tool="salary">
     <header>
         <div class="wrap">
-            <a class="logo" href=""><span class="logo-mark"><i class="fa-solid fa-calculator"></i></span><span>ZAP <b>CALC</b></span><span class="logo-tag">실수령액 / 퇴직금 / 나이 / D-day</span></a>
+            <a class="logo" href=""><span class="logo-mark"><i class="fa-solid fa-calculator"></i></span><span>ZAP <b>CALC</b></span><span class="logo-tag">실수령액 / 퇴직금 / 물타기 / 전기요금</span></a>
             <div class="actions">
                 <div class="lang"><span class="on">KO</span><a href="en/" hreflang="en">EN</a></div>
                 <a class="icon-btn" href="https://zappying.com/" title="ZAPPYING 홈" aria-label="ZAPPYING 홈"><i class="fa-solid fa-house"></i></a>
@@ -240,7 +265,7 @@
         </section>
 
         <section class="card toolcard" aria-label="ZAP CALC">
-            <nav class="tools t4"><a class="tl on" href=""><i class="fa-solid fa-won-sign"></i>연봉 실수령액</a><a class="tl" href="severance/"><i class="fa-solid fa-briefcase"></i>퇴직금</a><a class="tl" href="age/"><i class="fa-solid fa-cake-candles"></i>만 나이</a><a class="tl" href="d-day/"><i class="fa-solid fa-calendar-check"></i>D-day</a></nav>
+            <nav class="tools t6"><a class="tl on" href=""><i class="fa-solid fa-won-sign"></i>연봉 실수령액</a><a class="tl" href="severance/"><i class="fa-solid fa-briefcase"></i>퇴직금</a><a class="tl" href="age/"><i class="fa-solid fa-cake-candles"></i>만 나이</a><a class="tl" href="d-day/"><i class="fa-solid fa-calendar-check"></i>D-day</a><a class="tl" href="average-price/"><i class="fa-solid fa-chart-line"></i>물타기 평단가</a><a class="tl" href="electricity/"><i class="fa-solid fa-bolt"></i>전기요금</a></nav>
             <div class="calcgrid" id="salary">
                 <div class="form">
                     <div class="seg"><label><input type="radio" name="s-mode" value="year" checked><span>연봉</span></label><label><input type="radio" name="s-mode" value="month"><span>월급</span></label></div>
@@ -307,7 +332,7 @@
             <nav><a href="https://zappying.com/">ZAPPYING</a><a href="https://ip.zappying.com/">ZAP IP</a><a href="https://qr.zappying.com/">ZAP QR</a><a href="https://photo.zappying.com/">ZAP PHOTO</a><a href="https://zappying.com/privacy-ko.html">개인정보처리방침</a></nav>
         </div>
     </footer>
-    <script>window.ZC_L = {"locale": "ko-KR", "yearLabel": "연봉 (세전)", "monthLabel": "월급 (세전)", "dayUnit": "일", "yearsFmt": "{y}년 {d}일", "dateErr": "퇴직일은 입사일보다 뒤여야 해요.", "under1y": "재직 기간이 1년 미만이면 법정 퇴직금 지급 대상이 아니에요. 아래 금액은 참고용이에요.", "bdayToday": "오늘이 생일이에요 🎉", "dPrefix": "D-", "dSuffix": "", "ageUp": "{d}에 만 {a}세가 돼요.", "zodiac": ["쥐띠", "소띠", "호랑이띠", "토끼띠", "용띠", "뱀띠", "말띠", "양띠", "원숭이띠", "닭띠", "개띠", "돼지띠"], "weeksFmt": "{w}주 {d}일", "anniv": "{n}주년", "dayN": "{n}일", "passed": "지남"};</script>
-    <script src="calc.js?v=1"></script>
+    <script>window.ZC_L = {"locale": "ko-KR", "yearLabel": "연봉 (세전)", "monthLabel": "월급 (세전)", "dayUnit": "일", "yearsFmt": "{y}년 {d}일", "dateErr": "퇴직일은 입사일보다 뒤여야 해요.", "under1y": "재직 기간이 1년 미만이면 법정 퇴직금 지급 대상이 아니에요. 아래 금액은 참고용이에요.", "bdayToday": "오늘이 생일이에요 🎉", "dPrefix": "D-", "dSuffix": "", "ageUp": "{d}에 만 {a}세가 돼요.", "zodiac": ["쥐띠", "소띠", "호랑이띠", "토끼띠", "용띠", "뱀띠", "말띠", "양띠", "원숭이띠", "닭띠", "개띠", "돼지띠"], "weeksFmt": "{w}주 {d}일", "anniv": "{n}주년", "dayN": "{n}일", "passed": "지남", "addPrice": "추가 매수가", "addQty": "수량", "rm": "삭제", "qtyUnit": "주", "avgChange": "평단 {a} → {b} ({p})", "beDone": "이미 수익 구간이에요", "beBefore": "물타기 전에는 {p} 필요했어요", "tHint": "목표 평단과 현재가를 넣으면 몇 주를 더 사야 하는지 알려 드려요.", "tBad": "목표 평단은 현재가({c})보다 높고 지금 평단({a})보다 낮아야 해요.", "tRes": "현재가 {c}에 {n}주(약 {m}) 더 사면 평단이 {t}이 돼요.", "elTier": "{s} 누진 {t}구간", "elSummer": "여름철(7·8월)", "elOther": "기타 계절", "elPart": "{k}kWh × {r}원", "elSuper": "슈퍼유저", "elNext": "{n}kWh 더 쓰면 {t}구간이 돼요. 경계를 넘는 순간 요금이 {w}원 뛰어요.", "elTop": "가장 비싼 3구간이에요. 사용량을 줄이면 효과가 커요.", "elSuperOn": "월 1,000kWh를 넘어 슈퍼유저 요금이 붙었어요."};</script>
+    <script src="calc.js?v=2"></script>
 </body>
 </html>

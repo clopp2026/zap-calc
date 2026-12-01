@@ -48,4 +48,28 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://calc.zappying.com/d-day/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://calc.zappying.com/en/d-day/"/>
   </url>
+  <url>
+    <loc>https://calc.zappying.com/average-price/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://calc.zappying.com/average-price/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://calc.zappying.com/en/average-price/"/>
+  </url>
+  <url>
+    <loc>https://calc.zappying.com/en/average-price/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://calc.zappying.com/average-price/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://calc.zappying.com/en/average-price/"/>
+  </url>
+  <url>
+    <loc>https://calc.zappying.com/electricity/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://calc.zappying.com/electricity/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://calc.zappying.com/en/electricity/"/>
+  </url>
+  <url>
+    <loc>https://calc.zappying.com/en/electricity/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://calc.zappying.com/electricity/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://calc.zappying.com/en/electricity/"/>
+  </url>
 </urlset>
