@@ -17,7 +17,7 @@
     function ymd(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
     function daysBetween(a, b) { return Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / 864e5); }
     function addDays(d, n) { const x = new Date(d); x.setDate(x.getDate() + n); return x; }
-    function fmtDate(d) { return d.toLocaleDateString(L.locale || 'ko-KR', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'short' }); }
+    function fmtDate(d, noWk) { const o = { year: 'numeric', month: 'long', day: 'numeric' }; if (!noWk) o.weekday = 'short'; return d.toLocaleDateString(L.locale || 'ko-KR', o); }
     const today = () => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); };
 
     /* ---------- 2026 payroll (간이세액표 산식 기반 추정) ---------- */
@@ -114,7 +114,7 @@
             let nb = new Date(rd.getFullYear(), bd.getMonth(), bd.getDate()); if (nb < rd) nb = new Date(rd.getFullYear() + 1, bd.getMonth(), bd.getDate());
             const dn = daysBetween(rd, nb); setText('a-r-next', dn === 0 ? L.bdayToday : L.dPrefix + dn + (L.dSuffix || ''));
             setText('a-r-zodiac', ZOD[((bd.getFullYear() - 4) % 12 + 12) % 12] || '');
-            setText('a-r-change', had || age < 0 ? '' : L.ageUp.replace('{d}', fmtDate(nb)).replace('{a}', age + 1));
+            setText('a-r-change', had || age < 0 ? '' : L.ageUp.replace('{d}', fmtDate(nb, true)).replace('{a}', age + 1));
         }
         [b, ref].forEach(x => x.addEventListener('input', run)); run();
     }
