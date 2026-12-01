@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-adsense-account" content="ca-pub-3011863730405213">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3011863730405213" crossorigin="anonymous"></script>
+    <title>Average Down Calculator - Stock & Crypto Average Cost | ZAP CALC</title>
+    <meta name="description" content="Find your new average cost after buying more shares or coins, the gain needed to break even, and how many units to buy to hit a target average. Free and private.">
+    <link rel="canonical" href="https://calc.zappying.com/en/average-price/">
+    <link rel="alternate" hreflang="ko" href="https://calc.zappying.com/average-price/">
+    <link rel="alternate" hreflang="en" href="https://calc.zappying.com/en/average-price/">
+    <link rel="alternate" hreflang="x-default" href="https://calc.zappying.com/en/average-price/">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <meta name="theme-color" content="#090d16">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ZAPPYING">
+    <meta property="og:title" content="Average Down Calculator - Stock &amp; Crypto Average Cost | ZAP CALC">
+    <meta property="og:description" content="Find your new average cost after buying more shares or coins, the gain needed to break even, and how many units to buy to hit a target average. Free and private.">
+    <meta property="og:url" content="https://calc.zappying.com/en/average-price/">
+    <meta property="og:image" content="https://calc.zappying.com/og-en.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "ZAP CALC - Average Cost", "url": "https://calc.zappying.com/en/average-price/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en", "description": "Find your new average cost after buying more shares or coins, the gain needed to break even, and how many units to buy to hit a target average. Free and private.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "isPartOf": {"@type": "WebSite", "name": "ZAPPYING", "url": "https://zappying.com/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are fees included?", "acceptedAnswer": {"@type": "Answer", "text": "No. It uses prices and quantities only, so your broker's average may differ slightly after fees."}}, {"@type": "Question", "name": "Can I use decimals?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Prices and quantities accept up to 8 decimal places, which works for crypto and fractional shares."}}, {"@type": "Question", "name": "How does the target average work?", "acceptedAnswer": {"@type": "Answer", "text": "Enter the average you want and the current price, and it calculates how many units to buy at that price. The target must be above the current price and below your average."}}, {"@type": "Question", "name": "Is my data stored?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything is calculated in your browser. This tool is for calculation only and is not investment advice."}}]}]}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>try { if (localStorage.getItem('zapip-theme') === 'light') { document.documentElement.classList.remove('dark'); document.documentElement.classList.add('light'); } } catch (e) {}</script>
+    <style>
+        :root { --bg:#090d16; --card:#0f172a; --well:#090d16; --border:#1e293b; --text:#cbd5e1; --head:#ffffff; --muted:#94a3b8; --dim:#64748b; --em:#34d399; --em-strong:#10b981; --cy:#22d3ee; --glow1:rgba(16,185,129,.12); --glow2:rgba(6,182,212,.10); --warn:#fbbf24; color-scheme:dark; }
+        html.light { --bg:#f1f5f9; --card:#ffffff; --well:#f8fafc; --border:#e2e8f0; --text:#334155; --head:#0f172a; --muted:#475569; --dim:#64748b; --em:#059669; --em-strong:#10b981; --cy:#0891b2; --glow1:rgba(16,185,129,.10); --glow2:rgba(6,182,212,.08); --warn:#b45309; color-scheme:light; }
+        * { box-sizing:border-box; }
+        body { margin:0; color:var(--text); font-family:Inter,'Apple SD Gothic Neo','Malgun Gothic',sans-serif; -webkit-font-smoothing:antialiased; word-break:keep-all; overflow-wrap:break-word; min-height:100vh; display:flex; flex-direction:column;
+               background:radial-gradient(ellipse 45% 40% at 85% 0%, var(--glow1), transparent 70%) no-repeat, radial-gradient(ellipse 40% 35% at 0% 25%, var(--glow2), transparent 70%) no-repeat, var(--bg); }
+        a { color:inherit; text-decoration:none; }
+        .wrap { width:100%; max-width:1080px; margin:0 auto; padding:0 20px; }
+        header { position:sticky; top:0; z-index:20; border-bottom:1px solid var(--border); background:color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter:blur(10px); }
+        header .wrap { height:64px; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+        .logo { display:flex; align-items:center; gap:10px; font-weight:800; font-size:19px; color:var(--head); letter-spacing:-.02em; }
+        .logo b { color:var(--em); font-weight:800; }
+        .logo-mark { width:36px; height:36px; border-radius:12px; display:grid; place-items:center; background:linear-gradient(135deg,#10b981,#06b6d4); color:#090d16; }
+        .actions { display:flex; align-items:center; gap:8px; }
+        .lang { display:flex; border:1px solid var(--border); background:var(--card); border-radius:999px; padding:2px; font:600 12px 'JetBrains Mono',monospace; }
+        .lang span, .lang a { padding:4px 10px; border-radius:999px; color:var(--dim); }
+        .lang .on { background:var(--em-strong); color:#020617; }
+        .icon-btn { width:40px; height:40px; border-radius:12px; border:1px solid var(--border); background:var(--card); color:var(--muted); cursor:pointer; display:grid; place-items:center; font-size:15px; }
+        .icon-btn:hover { color:var(--head); }
+        main { flex:1; }
+        .ad { margin:20px 0; border:1px dashed var(--border); border-radius:16px; padding:12px; display:flex; justify-content:space-between; align-items:center; font:500 11px 'JetBrains Mono',monospace; color:var(--dim); background:color-mix(in srgb, var(--card) 40%, transparent); }
+        .ad span:first-child { background:var(--border); color:var(--muted); padding:2px 8px; border-radius:6px; font-size:10px; }
+        .hero { text-align:center; padding:36px 0 28px; }
+        .badge { display:inline-block; font:600 12px 'JetBrains Mono',monospace; color:var(--em); border:1px solid color-mix(in srgb, var(--em) 30%, transparent); background:color-mix(in srgb, var(--em) 8%, transparent); padding:6px 12px; border-radius:999px; }
+        h1 { margin:18px 0 14px; font-size:clamp(32px,5.5vw,54px); line-height:1.12; letter-spacing:-.03em; color:var(--head); font-weight:800; }
+        h1 span { background:linear-gradient(90deg,var(--em),var(--cy)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+        .lead { max-width:620px; margin:0 auto; font-size:17px; line-height:1.75; color:var(--muted); text-wrap:balance; }
+        .nw { white-space:nowrap; }
+        .card { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:22px; }
+        label.f { display:grid; gap:6px; font-size:13px; font-weight:600; color:var(--muted); }
+        input[type=text], input[type=url], input[type=tel], input[type=email], input[type=password], textarea, select {
+            width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--border); background:var(--well); color:var(--head); font:14px 'JetBrains Mono',monospace; outline:none; }
+        textarea { min-height:110px; resize:vertical; font-family:Inter,'Apple SD Gothic Neo',sans-serif; }
+        input:focus, textarea:focus, select:focus { border-color:var(--em-strong); }
+        .row2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+        .check { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--muted); }
+        .range { display:grid; gap:6px; }
+        .range .top { display:flex; justify-content:space-between; font-size:13px; font-weight:600; color:var(--muted); }
+        .range output { font-family:'JetBrains Mono',monospace; color:var(--head); }
+        input[type=range] { width:100%; accent-color:var(--em-strong); }
+        .meta { font:12px 'JetBrains Mono',monospace; color:var(--dim); text-align:center; min-height:16px; }
+        .btns { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+        .btn { border:0; cursor:pointer; padding:12px 10px; border-radius:12px; font:700 14px Inter,'Apple SD Gothic Neo',sans-serif; display:flex; align-items:center; justify-content:center; gap:8px; background:var(--em-strong); color:#020617; }
+        .btn.sub { background:var(--well); color:var(--head); border:1px solid var(--border); }
+        .btn.wide { grid-column:1 / -1; }
+        .btn:disabled { opacity:.45; cursor:not-allowed; }
+        .sec-k { font:600 12px 'JetBrains Mono',monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--em); }
+        .sec-h { margin:4px 0 16px; font-size:clamp(22px,3vw,26px); color:var(--head); letter-spacing:-.01em; }
+        .grid3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+        .tip i { color:var(--em); font-size:20px; }
+        .tip h4 { margin:12px 0 6px; color:var(--head); font-size:16px; }
+        .tip p { margin:0; color:var(--muted); font-size:14px; line-height:1.7; }
+        details { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:16px 18px; }
+        details + details { margin-top:10px; }
+        summary { cursor:pointer; list-style:none; font-weight:700; color:var(--head); display:flex; justify-content:space-between; gap:12px; }
+        summary::-webkit-details-marker { display:none; }
+        summary i { color:var(--dim); transition:transform .2s; margin-top:4px; }
+        details[open] summary i { transform:rotate(180deg); }
+        details p { margin:10px 0 0; color:var(--muted); font-size:14px; line-height:1.75; }
+        section.block { margin-top:48px; }
+        footer { margin-top:56px; border-top:1px solid var(--border); padding:26px 0; font-size:13px; color:var(--dim); }
+        footer .wrap { display:flex; flex-wrap:wrap; gap:10px 18px; justify-content:space-between; }
+        footer nav { display:flex; flex-wrap:wrap; gap:8px 16px; min-width:0; } footer a:hover { color:var(--head); }
+        .toast { position:fixed; left:50%; bottom:24px; transform:translate(-50%,20px); opacity:0; background:var(--card); color:var(--head); border:1px solid var(--em-strong); padding:10px 16px; border-radius:12px; font-size:14px; transition:.25s; pointer-events:none; z-index:50; max-width:90vw; text-align:center; }
+        .toast.show { opacity:1; transform:translate(-50%,0); }
+        .toolcard { padding:20px; }
+        .tools { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; padding:5px; border-radius:14px; background:var(--well); border:1px solid var(--border); margin-bottom:18px; }
+        .tl { color:var(--muted); padding:10px 6px; border-radius:10px; font-weight:600; font-size:14px; display:flex; align-items:center; justify-content:center; gap:7px; white-space:nowrap; }
+        .tl:hover { color:var(--head); }
+        .tl.on { background:var(--em-strong); color:#020617; }
+        .drop { display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; padding:34px 18px; border:2px dashed color-mix(in srgb, var(--em) 40%, var(--border)); border-radius:18px; background:color-mix(in srgb, var(--em) 4%, var(--well)); cursor:pointer; transition:.2s; }
+        .drop:hover, .drop.over { border-color:var(--em-strong); background:color-mix(in srgb, var(--em) 10%, var(--well)); }
+        .drop strong { color:var(--head); font-size:17px; }
+        .drop-ic { width:56px; height:56px; border-radius:16px; display:grid; place-items:center; font-size:24px; color:#020617; background:linear-gradient(135deg,#10b981,#06b6d4); margin-bottom:4px; }
+        .sub { font:500 12.5px 'JetBrains Mono',monospace; color:var(--dim); }
+        .private { margin-top:6px; font-size:12.5px; color:var(--em); display:flex; align-items:center; gap:6px; }
+        .opts { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-top:18px; align-items:end; }
+        .opts .off { opacity:.4; pointer-events:none; }
+        input[type=number] { width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--border); background:var(--well); color:var(--head); font:14px 'JetBrains Mono',monospace; outline:none; }
+        #results { margin-top:22px; padding-top:18px; border-top:1px solid var(--border); }
+        .res-head { display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+        .res-head h3 { margin:0; font-size:13px; letter-spacing:.06em; text-transform:uppercase; font-family:'JetBrains Mono',monospace; color:var(--em); }
+        .bar { font:600 13px 'JetBrains Mono',monospace; color:var(--head); }
+        .list { display:grid; gap:8px; max-height:460px; overflow:auto; margin-bottom:14px; }
+        .item { display:grid; grid-template-columns:52px minmax(0,1fr) auto; gap:12px; align-items:center; padding:10px; border:1px solid var(--border); border-radius:14px; background:var(--well); }
+        .thumb { width:52px; height:52px; border-radius:10px; overflow:hidden; background:var(--card); display:grid; place-items:center; color:var(--dim); }
+        .thumb img { width:100%; height:100%; object-fit:cover; }
+        .nm { color:var(--head); font-weight:600; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .st { font:12.5px 'JetBrains Mono',monospace; color:var(--muted); margin-top:3px; }
+        .st b { color:var(--head); } .st .good { color:var(--em); } .st .up, .st .bad { color:var(--warn); } .st .dim { color:var(--dim); }
+        .note { font-family:Inter,'Apple SD Gothic Neo',sans-serif; color:var(--dim); margin-top:2px; }
+        .act { display:flex; gap:6px; }
+        .mini { width:36px; height:36px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--muted); cursor:pointer; }
+        .mini.dl { background:var(--em-strong); color:#020617; border-color:transparent; }
+        .mini:hover { filter:brightness(1.1); color:var(--head); }
+        .btns { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+        .idopts .btns { grid-template-columns:1fr 1fr; }
+        label.btn { cursor:pointer; }
+        .idgrid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:22px; align-items:start; }
+        .idopts { margin-top:0; grid-template-columns:1fr; align-items:stretch; }
+        .stage { position:relative; display:flex; justify-content:center; align-items:center; min-height:300px; border-radius:16px; border:1px solid var(--border); background:repeating-conic-gradient(color-mix(in srgb, var(--border) 60%, transparent) 0% 25%, transparent 0% 50%) 50% / 18px 18px; padding:14px; }
+        .stage canvas { display:none; border-radius:4px; box-shadow:0 8px 30px rgba(0,0,0,.35); touch-action:none; cursor:grab; }
+        .stage canvas:active { cursor:grabbing; }
+        .stage.has canvas { display:block; }
+        .stage.has .stage-empty { display:none; }
+        .stage-empty { display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; padding:30px 16px; cursor:pointer; color:var(--muted); width:100%; }
+        .stage-empty i { font-size:44px; color:var(--em); opacity:.75; }
+        .stage-empty strong { color:var(--head); }
+        .hint { font-size:13px; color:var(--dim); display:flex; gap:8px; align-items:center; margin:10px 2px 0; }
+        .id-msg { font-size:13px; color:var(--warn); min-height:18px; margin-top:6px; }
+        .meta { font:12.5px 'JetBrains Mono',monospace; color:var(--muted); text-align:center; min-height:16px; }
+        .tip a { color:var(--em); text-decoration:underline; }
+        @media (max-width:860px) { .idgrid { grid-template-columns:1fr; } }
+        @media (max-width:640px) { .hero { padding:24px 0 20px; } .lead { font-size:15.5px; } .card, .toolcard { padding:14px; } .tl { font-size:12.5px; padding:9px 2px; gap:5px; } .tl i { display:none; } .btns { grid-template-columns:1fr 1fr; } .btns .btn:first-child { grid-column:1 / -1; } .ad span:last-child { display:none; } .drop { padding:26px 14px; } .item { grid-template-columns:44px minmax(0,1fr) auto; gap:10px; } .thumb { width:44px; height:44px; } .row2 { grid-template-columns:1fr 1fr; } }
+        [hidden] { display:none !important; }
+        .logo span { white-space:nowrap; }
+        .private { display:block; }
+        .private i { margin-right:6px; }
+        @media (max-width:400px) { .logo { font-size:16px; gap:8px; } .logo-mark { width:32px; height:32px; } .actions { gap:6px; } .icon-btn { width:36px; height:36px; } }
+        #results, .stage { scroll-margin-top:80px; }
+        #results { margin-top:16px; padding-top:0; border-top:0; }
+        .toolcard .opts { padding-top:16px; border-top:1px solid var(--border); }
+        .drop.compact { flex-direction:row; justify-content:center; padding:14px 16px; gap:10px; }
+        .drop.compact .drop-ic { width:36px; height:36px; font-size:16px; border-radius:11px; margin:0; }
+        .drop.compact strong { font-size:15px; }
+        .drop.compact .sub, .drop.compact .private { display:none; }
+        .item.new { animation:pop .6s ease; }
+        @keyframes pop { 0% { background:color-mix(in srgb, var(--em) 25%, var(--well)); } 100% { background:var(--well); } }
+        .logo-tag { display:none; margin-left:2px; padding:3px 10px; border-radius:999px; font:500 11.5px 'JetBrains Mono',monospace; letter-spacing:0; color:var(--em); background:color-mix(in srgb, var(--em) 10%, transparent); border:1px solid color-mix(in srgb, var(--em) 25%, transparent); }
+        @media (min-width:760px) { .logo-tag { display:inline-block; } }
+        .tools.t4 { grid-template-columns:repeat(4,minmax(0,1fr)); }
+        @media (max-width:640px) { .tools.t4 .tl { font-size:12px; padding:9px 1px; } }
+        .exlist { max-height:640px; }
+        .ex-item { align-items:start; }
+        .ex-main { min-width:0; }
+        .ex-info { display:grid; gap:5px; margin-top:8px; }
+        .ex-row { display:flex; gap:8px; align-items:baseline; font-size:13px; color:var(--muted); line-height:1.5; }
+        .ex-row i { width:14px; text-align:center; flex:0 0 auto; color:var(--dim); }
+        .ex-row span { min-width:0; overflow-wrap:anywhere; } .ex-row b { color:var(--head); font-weight:600; margin-right:4px; }
+        .ex-row.bad, .ex-row.bad b, .ex-row.bad i { color:var(--warn); } .ex-row.good, .ex-row.good i { color:var(--em); }
+        .ex-row a { color:var(--em); text-decoration:underline; margin-left:4px; white-space:nowrap; }
+        .ex-st { font-size:12.5px; margin-top:2px; } .ex-st .good { color:var(--em); font-weight:600; }
+        .bar .bad { color:var(--warn); } .bar .good { color:var(--em); }
+        .tools.t4 { grid-template-columns:repeat(4,1fr); }
+        .calcgrid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:22px; align-items:start; }
+        .form { display:grid; gap:14px; }
+        .seg { display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:5px; border-radius:12px; background:var(--well); border:1px solid var(--border); }
+        .seg label { cursor:pointer; } .seg input { position:absolute; opacity:0; pointer-events:none; }
+        .seg span { display:block; text-align:center; padding:9px; border-radius:9px; font-weight:700; font-size:14px; color:var(--muted); }
+        .seg input:checked + span { background:var(--em-strong); color:#020617; }
+        .money { position:relative; display:block; }
+        .money input { width:100%; padding:14px 50px 14px 14px; border-radius:12px; border:1px solid var(--border); background:var(--well); color:var(--head); font:700 18px 'JetBrains Mono',monospace; outline:none; text-align:right; }
+        .money input:focus, input[type=date]:focus, input[type=number]:focus { border-color:var(--em-strong); }
+        .money em { position:absolute; right:14px; top:50%; transform:translateY(-50%); font-style:normal; color:var(--dim); font-size:13px; font-weight:600; }
+        input[type=date] { width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--border); background:var(--well); color:var(--head); font:600 15px 'JetBrains Mono',monospace; outline:none; color-scheme:inherit; min-height:48px; }
+        .chips { display:flex; flex-wrap:wrap; gap:6px; }
+        .chip { border:1px solid var(--border); background:var(--well); color:var(--muted); padding:7px 12px; border-radius:999px; font:600 13px 'JetBrains Mono',monospace; cursor:pointer; }
+        .chip:hover { color:var(--em); border-color:var(--em-strong); }
+        .result { border:1px solid color-mix(in srgb, var(--em) 35%, var(--border)); background:color-mix(in srgb, var(--em) 5%, var(--well)); border-radius:18px; padding:20px; display:grid; gap:14px; }
+        .result.empty { opacity:.45; }
+        .big { display:grid; gap:4px; }
+        .big .lbl { font-size:13px; font-weight:700; color:var(--em); }
+        .big strong { font:800 clamp(30px,5vw,40px) 'JetBrains Mono',monospace; color:var(--head); letter-spacing:-.03em; line-height:1.15; word-break:break-all; }
+        .big strong small { font:700 16px Inter,'Apple SD Gothic Neo',sans-serif; color:var(--muted); margin-left:4px; }
+        .sub2 { font-size:13.5px; color:var(--muted); } .sub2 b { color:var(--head); font-family:'JetBrains Mono',monospace; }
+        .bar { height:10px; border-radius:99px; background:color-mix(in srgb, var(--warn) 55%, var(--border)); overflow:hidden; }
+        .bar i { display:block; height:100%; width:var(--net,0%); background:linear-gradient(90deg,#10b981,#06b6d4); border-radius:99px; transition:width .3s; }
+        .kv { margin:0; display:grid; gap:0; }
+        .kv div { display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px dashed var(--border); font-size:14px; }
+        .kv dt { color:var(--muted); } .kv dd { margin:0; color:var(--head); font:600 14px 'JetBrains Mono',monospace; text-align:right; }
+        .kv .tot { border-bottom:0; padding-top:12px; } .kv .tot dt { color:var(--head); font-weight:700; } .kv .tot dd { color:var(--em); font-size:16px; }
+        .note { margin:0; font-size:12.5px; color:var(--dim); line-height:1.6; }
+        .warn { margin:0; font-size:13px; color:var(--warn); line-height:1.6; min-height:0; }
+        .warn:empty { display:none; }
+        .mini-h { margin:0; font-size:13px; letter-spacing:.06em; text-transform:uppercase; font-family:'JetBrains Mono',monospace; color:var(--em); }
+        .anniv { margin-top:24px; padding-top:20px; border-top:1px solid var(--border); display:grid; gap:14px; }
+        .row3 { display:grid; grid-template-columns:1fr 1fr auto; gap:12px; align-items:end; }
+        .row3 .check { padding-bottom:12px; white-space:nowrap; }
+        .dlist { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:8px; }
+        .drow { display:grid; grid-template-columns:auto 1fr auto; gap:10px; align-items:center; padding:11px 14px; border:1px solid var(--border); border-radius:12px; background:var(--well); font-size:13.5px; }
+        .drow.hl { border-color:var(--em-strong); }
+        .drow .dl { font-weight:700; color:var(--head); } .drow .dd { color:var(--muted); font-size:12.5px; } .drow .ds { font:600 12.5px 'JetBrains Mono',monospace; color:var(--head); }
+        .drow .good { color:var(--em); } .dim { color:var(--dim); font-weight:500; }
+        .tablewrap { padding:0; overflow:auto; max-height:520px; }
+        .stable { width:100%; border-collapse:collapse; font-size:14px; }
+        .stable caption { text-align:left; padding:14px 16px; color:var(--dim); font-size:12.5px; caption-side:top; }
+        .stable th, .stable td { padding:10px 16px; text-align:right; border-top:1px solid var(--border); white-space:nowrap; }
+        .stable th:first-child, .stable td:first-child { text-align:left; }
+        .stable thead th { position:sticky; top:0; background:var(--card); color:var(--muted); font-weight:600; font-size:12.5px; }
+        .stable td { font-family:'JetBrains Mono',monospace; color:var(--text); } .stable td b { color:var(--em); }
+        .stable tbody tr:hover td { background:color-mix(in srgb, var(--em) 6%, transparent); }
+        @media (max-width:860px) { .calcgrid { grid-template-columns:1fr; } }
+        @media (max-width:640px) { .tools.t4 .tl { font-size:12px; } .row3 { grid-template-columns:1fr 1fr; } .row3 .check { grid-column:1 / -1; padding-bottom:0; } .stable th, .stable td { padding:9px 10px; font-size:12.5px; } .result { padding:16px; } }
+        .row2 > *, .row3 > * { min-width:0; }
+        input[type=date] { min-width:0; max-width:100%; }
+        @media (max-width:640px) { #severance .row2, #dday .form .row2 { grid-template-columns:1fr; } }
+        label.f { grid-template-columns:minmax(0,1fr); min-width:0; }
+        input[type=date] { -webkit-appearance:none; appearance:none; display:block; width:100%; text-align:left; }
+        input[type=date]::-webkit-date-and-time-value { text-align:left; }
+        html.dark input[type=date] { color-scheme:dark; } html.light input[type=date] { color-scheme:light; }
+        .tools.t6 { grid-template-columns:repeat(6,minmax(0,1fr)); }
+        @media (max-width:760px) { .tools.t6 { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+        .av-rows { display:grid; gap:8px; }
+        .av-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) 36px; gap:10px; align-items:end; }
+        .av-row > * { min-width:0; }
+        .av-del { height:44px; border-radius:12px; border:1px solid var(--border); background:var(--well); color:var(--dim); cursor:pointer; }
+        .av-del:hover { color:var(--warn); }
+        .money input { padding-right:14px; } .money em ~ input, .money input:has(+ em) { padding-right:50px; }
+        .linkbtn { background:none; border:0; color:var(--em); font-weight:700; font-size:13.5px; cursor:pointer; padding:0; justify-self:start; }
+        .av-t { margin:0; font-size:14px; color:var(--muted); line-height:1.6; align-self:center; } .av-t b { color:var(--em); font-family:'JetBrains Mono',monospace; }
+        .kv dd.good { color:var(--em); } .kv dd.bad { color:var(--warn); }
+        .bad { color:var(--warn); }
+    </style>
+</head>
+<body data-tool="avg">
+    <header>
+        <div class="wrap">
+            <a class="logo" href="../../en/"><span class="logo-mark"><i class="fa-solid fa-calculator"></i></span><span>ZAP <b>CALC</b></span><span class="logo-tag">Salary · Severance · Average cost · Power bill</span></a>
+            <div class="actions">
+                <div class="lang"><a href="../../average-price/" hreflang="ko">KO</a><span class="on">EN</span></div>
+                <a class="icon-btn" href="https://zappying.com/en/" title="ZAPPYING home" aria-label="ZAPPYING home"><i class="fa-solid fa-house"></i></a>
+                <button class="icon-btn" onclick="toggleTheme()" title="Toggle light / dark mode" aria-label="Toggle light / dark mode"><i id="theme-icon" class="fa-solid fa-sun"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <div class="ad"><span>AD SLOT</span><span>Google AdSense Ready</span></div>
+
+        <section class="hero">
+            <span class="badge">Stocks · crypto</span>
+            <h1>Average cost, <span>in a flash.</span></h1>
+            <p class="lead"><span class="nw">Enter your current average and new buys</span> <span class="nw">to see your new average cost</span> <span class="nw">and your break-even gain.</span></p>
+        </section>
+
+        <section class="card toolcard" aria-label="ZAP CALC">
+            <nav class="tools t6"><a class="tl" href="../../en/"><i class="fa-solid fa-won-sign"></i>Take-home Pay</a><a class="tl" href="../../en/severance/"><i class="fa-solid fa-briefcase"></i>Severance</a><a class="tl" href="../../en/age/"><i class="fa-solid fa-cake-candles"></i>Age</a><a class="tl" href="../../en/d-day/"><i class="fa-solid fa-calendar-check"></i>D-day</a><a class="tl on" href="../../en/average-price/"><i class="fa-solid fa-chart-line"></i>Average Cost</a><a class="tl" href="../../en/electricity/"><i class="fa-solid fa-bolt"></i>Electricity</a></nav>
+            <div class="calcgrid" id="avg">
+                <div class="form">
+                    <div class="row2">
+                        <label class="f">Current average cost<span class="money"><input type="text" inputmode="decimal" id="av-price" value="50,000" autocomplete="off"></span></label>
+                        <label class="f">Units held<span class="money"><input type="text" inputmode="decimal" id="av-qty" value="10" autocomplete="off"></span></label>
+                    </div>
+                    <label class="f">Current price<span class="money"><input type="text" inputmode="decimal" id="av-cur" value="40,000" autocomplete="off"></span></label>
+                    <h3 class="mini-h">New buys</h3>
+                    <div id="av-rows" class="av-rows"></div>
+                    <button type="button" class="linkbtn" id="av-add"><i class="fa-solid fa-plus"></i> Add a buy</button>
+                    <label class="f">Target return (%)<span class="money"><input type="text" inputmode="decimal" id="av-goal" value="10" autocomplete="off"><em>%</em></span></label>
+                </div>
+                <div class="result" id="av-out">
+                    <div class="big"><span class="lbl">New average cost</span><strong><span id="av-r-avg">0</span></strong><span class="sub2" id="av-r-change"></span></div>
+                    <dl class="kv">
+                        <div><dt>Total units</dt><dd id="av-r-qty">0</dd></div>
+                        <div><dt>Total cost</dt><dd id="av-r-cost">0</dd></div>
+                        <div><dt>Added cost</dt><dd id="av-r-add">-</dd></div>
+                        <div><dt>Market value</dt><dd id="av-r-val">-</dd></div>
+                        <div><dt>Unrealized P/L</dt><dd id="av-r-pl">-</dd></div>
+                        <div><dt>Sell price for target</dt><dd id="av-r-goalp">-</dd></div>
+                        <div class="tot"><dt>Gain needed to break even</dt><dd id="av-r-be">-</dd></div>
+                    </dl>
+                    <p class="note" id="av-r-be0"></p>
+                </div>
+            </div>
+            <div class="anniv">
+                <h3 class="mini-h">Reach a target average</h3>
+                <div class="row2">
+                    <label class="f">Target average<span class="money"><input type="text" inputmode="decimal" id="av-tavg" placeholder="e.g. 45,000" autocomplete="off"></span></label>
+                    <p class="av-t" id="av-t-out"></p>
+                </div>
+                <p class="note">Calculation only, not investment advice. Fees and taxes are not included.</p>
+            </div>
+        </section>
+
+        <div class="ad"><span>IN-CONTENT AD</span><span>Responsive Unit</span></div>
+
+        <section class="block">
+            <div class="sec-k">Average Cost Guide</div>
+            <h2 class="sec-h">Before you average down</h2>
+            <div class="grid3">
+                <div class="card tip"><i class="fa-solid fa-calculator"></i><h4>The formula</h4><p>Average cost = (previous cost + new cost) ÷ total units. The lower you buy, the more your average drops for the same money.</p></div>
+                <div class="card tip"><i class="fa-solid fa-arrow-trend-down"></i><h4>-50% needs +100%</h4><p>A position that halves must double to break even. Averaging down lowers the gain you need.</p></div>
+                <div class="card tip"><i class="fa-solid fa-triangle-exclamation"></i><h4>Size your position first</h4><p>Buying more of a falling asset can deepen losses. Decide your maximum position size before adding.</p></div>
+            </div>
+        </section>
+
+        <section class="block">
+            <div class="sec-k">FAQ</div>
+            <h2 class="sec-h">Frequently Asked Questions</h2>
+            <details><summary><span>Are fees included?</span><i class="fa-solid fa-chevron-down"></i></summary><p>No. It uses prices and quantities only, so your broker&#x27;s average may differ slightly after fees.</p></details>
+            <details><summary><span>Can I use decimals?</span><i class="fa-solid fa-chevron-down"></i></summary><p>Yes. Prices and quantities accept up to 8 decimal places, which works for crypto and fractional shares.</p></details>
+            <details><summary><span>How does the target average work?</span><i class="fa-solid fa-chevron-down"></i></summary><p>Enter the average you want and the current price, and it calculates how many units to buy at that price. The target must be above the current price and below your average.</p></details>
+            <details><summary><span>Is my data stored?</span><i class="fa-solid fa-chevron-down"></i></summary><p>No. Everything is calculated in your browser. This tool is for calculation only and is not investment advice.</p></details>
+        </section>
+
+        <div class="ad"><span>BOTTOM AD</span><span>Responsive Unit</span></div>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <span>© 2026 ZAPPYING</span>
+            <nav><a href="https://zappying.com/en/">ZAPPYING</a><a href="https://ip.zappying.com/en/">ZAP IP</a><a href="https://qr.zappying.com/en/">ZAP QR</a><a href="https://photo.zappying.com/en/">ZAP PHOTO</a><a href="https://zappying.com/privacy.html">Privacy Policy</a></nav>
+        </div>
+    </footer>
+    <script>window.ZC_L = {"locale": "en-US", "yearLabel": "Annual salary (gross, KRW)", "monthLabel": "Monthly salary (gross, KRW)", "dayUnit": " days", "yearsFmt": "{y} yr {d} days", "dateErr": "The leaving date must be after the start date.", "under1y": "Under one year of service, statutory severance pay does not apply. The amount below is for reference only.", "bdayToday": "Happy birthday today 🎉", "dPrefix": "in ", "dSuffix": " days", "ageUp": "You turn {a} on {d}.", "zodiac": ["Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Horse", "Goat", "Monkey", "Rooster", "Dog", "Pig"], "weeksFmt": "{w} wk {d} days", "anniv": "{n}-year anniversary", "dayN": "Day {n}", "passed": "passed", "addPrice": "Buy price", "addQty": "Quantity", "rm": "Remove", "qtyUnit": " units", "avgChange": "Average {a} → {b} ({p})", "beDone": "Already in profit", "beBefore": "Before averaging down you needed {p}", "tHint": "Enter a target average and the current price to see how many more units to buy.", "tBad": "The target average must be above the current price ({c}) and below your average ({a}).", "tRes": "Buy {n} more at {c} (about {m}) to bring your average to {t}.", "elTier": "{s}, tier {t}", "elSummer": "Summer (Jul–Aug)", "elOther": "Regular season", "elPart": "{k} kWh × {r} KRW", "elSuper": "super user", "elNext": "{n} more kWh moves you to tier {t}, and the bill jumps {w} KRW at that line.", "elTop": "You are in the most expensive tier 3.", "elSuperOn": "Over 1,000 kWh, so the super user rate applies."};</script>
+    <script src="../../calc.js?v=2"></script>
+</body>
+</html>
