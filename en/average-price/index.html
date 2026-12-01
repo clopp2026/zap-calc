@@ -172,6 +172,7 @@
         .ex-row a { color:var(--em); text-decoration:underline; margin-left:4px; white-space:nowrap; }
         .ex-st { font-size:12.5px; margin-top:2px; } .ex-st .good { color:var(--em); font-weight:600; }
         .bar .bad { color:var(--warn); } .bar .good { color:var(--em); }
+        @media (max-width:340px) { .actions { gap:6px; } .icon-btn { width:34px; height:34px; } .lang span, .lang a { padding:4px 7px; } .logo { gap:8px; } }
         .tools.t4 { grid-template-columns:repeat(4,1fr); }
         .calcgrid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:22px; align-items:start; }
         .form { display:grid; gap:14px; }
@@ -261,7 +262,7 @@
         <section class="hero">
             <span class="badge">Stocks · crypto</span>
             <h1>Average cost, <span>in a flash.</span></h1>
-            <p class="lead"><span class="nw">Enter your current average and new buys</span> <span class="nw">to see your new average cost</span> <span class="nw">and your break-even gain.</span></p>
+            <p class="lead"><span class="nw">Enter your average</span> <span class="nw">and your new buys</span> <span class="nw">to see your new average cost</span> <span class="nw">and break-even gain.</span></p>
         </section>
 
         <section class="card toolcard" aria-label="ZAP CALC">
