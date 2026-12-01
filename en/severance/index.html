@@ -210,6 +210,10 @@
         .row2 > *, .row3 > * { min-width:0; }
         input[type=date] { min-width:0; max-width:100%; }
         @media (max-width:640px) { #severance .row2, #dday .form .row2 { grid-template-columns:1fr; } }
+        label.f { grid-template-columns:minmax(0,1fr); min-width:0; }
+        input[type=date] { -webkit-appearance:none; appearance:none; display:block; width:100%; text-align:left; }
+        input[type=date]::-webkit-date-and-time-value { text-align:left; }
+        html.dark input[type=date] { color-scheme:dark; } html.light input[type=date] { color-scheme:light; }
     </style>
 </head>
 <body data-tool="severance">
