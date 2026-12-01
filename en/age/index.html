@@ -159,6 +159,19 @@
         @keyframes pop { 0% { background:color-mix(in srgb, var(--em) 25%, var(--well)); } 100% { background:var(--well); } }
         .logo-tag { display:none; margin-left:2px; padding:3px 10px; border-radius:999px; font:500 11.5px 'JetBrains Mono',monospace; letter-spacing:0; color:var(--em); background:color-mix(in srgb, var(--em) 10%, transparent); border:1px solid color-mix(in srgb, var(--em) 25%, transparent); }
         @media (min-width:760px) { .logo-tag { display:inline-block; } }
+        .tools.t4 { grid-template-columns:repeat(4,minmax(0,1fr)); }
+        @media (max-width:640px) { .tools.t4 .tl { font-size:12px; padding:9px 1px; } }
+        .exlist { max-height:640px; }
+        .ex-item { align-items:start; }
+        .ex-main { min-width:0; }
+        .ex-info { display:grid; gap:5px; margin-top:8px; }
+        .ex-row { display:flex; gap:8px; align-items:baseline; font-size:13px; color:var(--muted); line-height:1.5; }
+        .ex-row i { width:14px; text-align:center; flex:0 0 auto; color:var(--dim); }
+        .ex-row span { min-width:0; overflow-wrap:anywhere; } .ex-row b { color:var(--head); font-weight:600; margin-right:4px; }
+        .ex-row.bad, .ex-row.bad b, .ex-row.bad i { color:var(--warn); } .ex-row.good, .ex-row.good i { color:var(--em); }
+        .ex-row a { color:var(--em); text-decoration:underline; margin-left:4px; white-space:nowrap; }
+        .ex-st { font-size:12.5px; margin-top:2px; } .ex-st .good { color:var(--em); font-weight:600; }
+        .bar .bad { color:var(--warn); } .bar .good { color:var(--em); }
         .tools.t4 { grid-template-columns:repeat(4,1fr); }
         .calcgrid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:22px; align-items:start; }
         .form { display:grid; gap:14px; }
@@ -216,12 +229,24 @@
         input[type=date] { -webkit-appearance:none; appearance:none; display:block; width:100%; text-align:left; }
         input[type=date]::-webkit-date-and-time-value { text-align:left; }
         html.dark input[type=date] { color-scheme:dark; } html.light input[type=date] { color-scheme:light; }
+        .tools.t6 { grid-template-columns:repeat(6,minmax(0,1fr)); }
+        @media (max-width:760px) { .tools.t6 { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+        .av-rows { display:grid; gap:8px; }
+        .av-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) 36px; gap:10px; align-items:end; }
+        .av-row > * { min-width:0; }
+        .av-del { height:44px; border-radius:12px; border:1px solid var(--border); background:var(--well); color:var(--dim); cursor:pointer; }
+        .av-del:hover { color:var(--warn); }
+        .money input { padding-right:14px; } .money em ~ input, .money input:has(+ em) { padding-right:50px; }
+        .linkbtn { background:none; border:0; color:var(--em); font-weight:700; font-size:13.5px; cursor:pointer; padding:0; justify-self:start; }
+        .av-t { margin:0; font-size:14px; color:var(--muted); line-height:1.6; align-self:center; } .av-t b { color:var(--em); font-family:'JetBrains Mono',monospace; }
+        .kv dd.good { color:var(--em); } .kv dd.bad { color:var(--warn); }
+        .bad { color:var(--warn); }
     </style>
 </head>
 <body data-tool="age">
     <header>
         <div class="wrap">
-            <a class="logo" href="../../en/"><span class="logo-mark"><i class="fa-solid fa-calculator"></i></span><span>ZAP <b>CALC</b></span><span class="logo-tag">Salary · Severance · Age · D-day</span></a>
+            <a class="logo" href="../../en/"><span class="logo-mark"><i class="fa-solid fa-calculator"></i></span><span>ZAP <b>CALC</b></span><span class="logo-tag">Salary · Severance · Average cost · Power bill</span></a>
             <div class="actions">
                 <div class="lang"><a href="../../age/" hreflang="ko">KO</a><span class="on">EN</span></div>
                 <a class="icon-btn" href="https://zappying.com/en/" title="ZAPPYING home" aria-label="ZAPPYING home"><i class="fa-solid fa-house"></i></a>
@@ -240,7 +265,7 @@
         </section>
 
         <section class="card toolcard" aria-label="ZAP CALC">
-            <nav class="tools t4"><a class="tl" href="../../en/"><i class="fa-solid fa-won-sign"></i>Take-home Pay</a><a class="tl" href="../../en/severance/"><i class="fa-solid fa-briefcase"></i>Severance</a><a class="tl on" href="../../en/age/"><i class="fa-solid fa-cake-candles"></i>Age</a><a class="tl" href="../../en/d-day/"><i class="fa-solid fa-calendar-check"></i>D-day</a></nav>
+            <nav class="tools t6"><a class="tl" href="../../en/"><i class="fa-solid fa-won-sign"></i>Take-home Pay</a><a class="tl" href="../../en/severance/"><i class="fa-solid fa-briefcase"></i>Severance</a><a class="tl on" href="../../en/age/"><i class="fa-solid fa-cake-candles"></i>Age</a><a class="tl" href="../../en/d-day/"><i class="fa-solid fa-calendar-check"></i>D-day</a><a class="tl" href="../../en/average-price/"><i class="fa-solid fa-chart-line"></i>Average Cost</a><a class="tl" href="../../en/electricity/"><i class="fa-solid fa-bolt"></i>Electricity</a></nav>
             <div class="calcgrid" id="age">
                 <div class="form">
                     <label class="f">Date of birth<input type="date" id="a-birth"></label>
@@ -287,7 +312,7 @@
             <nav><a href="https://zappying.com/en/">ZAPPYING</a><a href="https://ip.zappying.com/en/">ZAP IP</a><a href="https://qr.zappying.com/en/">ZAP QR</a><a href="https://photo.zappying.com/en/">ZAP PHOTO</a><a href="https://zappying.com/privacy.html">Privacy Policy</a></nav>
         </div>
     </footer>
-    <script>window.ZC_L = {"locale": "en-US", "yearLabel": "Annual salary (gross, KRW)", "monthLabel": "Monthly salary (gross, KRW)", "dayUnit": " days", "yearsFmt": "{y} yr {d} days", "dateErr": "The leaving date must be after the start date.", "under1y": "Under one year of service, statutory severance pay does not apply. The amount below is for reference only.", "bdayToday": "Happy birthday today 🎉", "dPrefix": "in ", "dSuffix": " days", "ageUp": "You turn {a} on {d}.", "zodiac": ["Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Horse", "Goat", "Monkey", "Rooster", "Dog", "Pig"], "weeksFmt": "{w} wk {d} days", "anniv": "{n}-year anniversary", "dayN": "Day {n}", "passed": "passed"};</script>
-    <script src="../../calc.js?v=1"></script>
+    <script>window.ZC_L = {"locale": "en-US", "yearLabel": "Annual salary (gross, KRW)", "monthLabel": "Monthly salary (gross, KRW)", "dayUnit": " days", "yearsFmt": "{y} yr {d} days", "dateErr": "The leaving date must be after the start date.", "under1y": "Under one year of service, statutory severance pay does not apply. The amount below is for reference only.", "bdayToday": "Happy birthday today 🎉", "dPrefix": "in ", "dSuffix": " days", "ageUp": "You turn {a} on {d}.", "zodiac": ["Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Horse", "Goat", "Monkey", "Rooster", "Dog", "Pig"], "weeksFmt": "{w} wk {d} days", "anniv": "{n}-year anniversary", "dayN": "Day {n}", "passed": "passed", "addPrice": "Buy price", "addQty": "Quantity", "rm": "Remove", "qtyUnit": " units", "avgChange": "Average {a} → {b} ({p})", "beDone": "Already in profit", "beBefore": "Before averaging down you needed {p}", "tHint": "Enter a target average and the current price to see how many more units to buy.", "tBad": "The target average must be above the current price ({c}) and below your average ({a}).", "tRes": "Buy {n} more at {c} (about {m}) to bring your average to {t}.", "elTier": "{s}, tier {t}", "elSummer": "Summer (Jul–Aug)", "elOther": "Regular season", "elPart": "{k} kWh × {r} KRW", "elSuper": "super user", "elNext": "{n} more kWh moves you to tier {t}, and the bill jumps {w} KRW at that line.", "elTop": "You are in the most expensive tier 3.", "elSuperOn": "Over 1,000 kWh, so the super user rate applies."};</script>
+    <script src="../../calc.js?v=2"></script>
 </body>
 </html>
