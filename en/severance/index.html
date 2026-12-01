@@ -207,6 +207,9 @@
         .stable tbody tr:hover td { background:color-mix(in srgb, var(--em) 6%, transparent); }
         @media (max-width:860px) { .calcgrid { grid-template-columns:1fr; } }
         @media (max-width:640px) { .tools.t4 .tl { font-size:12px; } .row3 { grid-template-columns:1fr 1fr; } .row3 .check { grid-column:1 / -1; padding-bottom:0; } .stable th, .stable td { padding:9px 10px; font-size:12.5px; } .result { padding:16px; } }
+        .row2 > *, .row3 > * { min-width:0; }
+        input[type=date] { min-width:0; max-width:100%; }
+        @media (max-width:640px) { #severance .row2, #dday .form .row2 { grid-template-columns:1fr; } }
     </style>
 </head>
 <body data-tool="severance">
