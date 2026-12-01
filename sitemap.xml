@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://calc.zappying.com/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://calc.zappying.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://calc.zappying.com/en/"/>
+  </url>
+  <url>
+    <loc>https://calc.zappying.com/en/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://calc.zappying.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://calc.zappying.com/en/"/>
+  </url>
+  <url>
+    <loc>https://calc.zappying.com/severance/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://calc.zappying.com/severance/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://calc.zappying.com/en/severance/"/>
+  </url>
+  <url>
+    <loc>https://calc.zappying.com/en/severance/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://calc.zappying.com/severance/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://calc.zappying.com/en/severance/"/>
+  </url>
+  <url>
+    <loc>https://calc.zappying.com/age/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://calc.zappying.com/age/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://calc.zappying.com/en/age/"/>
+  </url>
+  <url>
+    <loc>https://calc.zappying.com/en/age/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://calc.zappying.com/age/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://calc.zappying.com/en/age/"/>
+  </url>
+  <url>
+    <loc>https://calc.zappying.com/d-day/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://calc.zappying.com/d-day/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://calc.zappying.com/en/d-day/"/>
+  </url>
+  <url>
+    <loc>https://calc.zappying.com/en/d-day/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://calc.zappying.com/d-day/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://calc.zappying.com/en/d-day/"/>
+  </url>
+</urlset>
