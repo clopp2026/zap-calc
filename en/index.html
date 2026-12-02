@@ -172,6 +172,7 @@
         .ex-row a { color:var(--em); text-decoration:underline; margin-left:4px; white-space:nowrap; }
         .ex-st { font-size:12.5px; margin-top:2px; } .ex-st .good { color:var(--em); font-weight:600; }
         .bar .bad { color:var(--warn); } .bar .good { color:var(--em); }
+        @media (max-width:340px) { .actions { gap:6px; } .icon-btn { width:34px; height:34px; } .lang span, .lang a { padding:4px 7px; } .logo { gap:8px; } }
         .tools.t4 { grid-template-columns:repeat(4,1fr); }
         .calcgrid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:22px; align-items:start; }
         .form { display:grid; gap:14px; }
@@ -328,7 +329,7 @@
     <footer>
         <div class="wrap">
             <span>© 2026 ZAPPYING</span>
-            <nav><a href="https://zappying.com/en/">ZAPPYING</a><a href="https://ip.zappying.com/en/">ZAP IP</a><a href="https://qr.zappying.com/en/">ZAP QR</a><a href="https://photo.zappying.com/en/">ZAP PHOTO</a><a href="https://zappying.com/privacy.html">Privacy Policy</a></nav>
+            <nav><a href="https://zappying.com/privacy.html">Privacy Policy</a></nav>
         </div>
     </footer>
     <script>window.ZC_L = {"locale": "en-US", "yearLabel": "Annual salary (gross, KRW)", "monthLabel": "Monthly salary (gross, KRW)", "dayUnit": " days", "yearsFmt": "{y} yr {d} days", "dateErr": "The leaving date must be after the start date.", "under1y": "Under one year of service, statutory severance pay does not apply. The amount below is for reference only.", "bdayToday": "Happy birthday today 🎉", "dPrefix": "in ", "dSuffix": " days", "ageUp": "You turn {a} on {d}.", "zodiac": ["Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Horse", "Goat", "Monkey", "Rooster", "Dog", "Pig"], "weeksFmt": "{w} wk {d} days", "anniv": "{n}-year anniversary", "dayN": "Day {n}", "passed": "passed", "addPrice": "Buy price", "addQty": "Quantity", "rm": "Remove", "qtyUnit": " units", "avgChange": "Average {a} → {b} ({p})", "beDone": "Already in profit", "beBefore": "Before averaging down you needed {p}", "tHint": "Enter a target average and the current price to see how many more units to buy.", "tBad": "The target average must be above the current price ({c}) and below your average ({a}).", "tRes": "Buy {n} more at {c} (about {m}) to bring your average to {t}.", "elTier": "{s}, tier {t}", "elSummer": "Summer (Jul–Aug)", "elOther": "Regular season", "elPart": "{k} kWh × {r} KRW", "elSuper": "super user", "elNext": "{n} more kWh moves you to tier {t}, and the bill jumps {w} KRW at that line.", "elTop": "You are in the most expensive tier 3.", "elSuperOn": "Over 1,000 kWh, so the super user rate applies."};</script>
